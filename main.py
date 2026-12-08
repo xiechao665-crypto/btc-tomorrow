@@ -44,6 +44,12 @@ def build_call() -> str:
 
 
 def main() -> None:
+    # The call must stay internally consistent: the invalidation below
+    # the observed spot, the spot below the ceiling it is pressing, and
+    # the ceiling below the target close. A constant edited out of order
+    # would compose a call that contradicts itself, so check the order
+    # before anything is written.
+    assert INVALIDATION < SPOT < CEILING < TARGET, "call levels out of order"
     text = build_call()
     # The gate: UTF-8 text of 1 to 400 characters, not only white space.
     assert 1 <= len(text) <= 400 and text.strip(), "entry text out of gate"
